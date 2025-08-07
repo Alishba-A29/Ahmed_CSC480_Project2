@@ -26,7 +26,7 @@ def evaluate_hand(cards):
         if rank > best_rank:
             best_rank = rank
 
-    return best_rank  # Tuple: (rank_type, [rank values for tiebreakers])
+    return best_rank
 
 
 def score_five_card_hand(hand):

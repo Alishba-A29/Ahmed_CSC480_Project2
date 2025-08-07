@@ -1,7 +1,6 @@
 #Alishba Ahmed
 
 import random
-import itertools
 
 SUITS = ['h', 'd', 'c', 's']  # hearts, diamonds, clubs, spades
 RANKS = ['2', '3', '4', '5', '6', '7', '8', '9', 'T', 'J', 'Q', 'K', 'A']

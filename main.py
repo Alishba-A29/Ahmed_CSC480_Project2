@@ -1,14 +1,16 @@
 #Alishba Ahmed
+from card_utils import Card
+
+def str_hand_to_cards(hand_strs):
+    return [Card(rank=card[0], suit=card[1]) for card in hand_strs]
+
 from card_utils import create_deck, draw_cards
-from hand_evaluator import evaluate_hand
+from mcts import mcts_win_probability
 
-deck = create_deck()
-your_hand = draw_cards(deck, 2)
-community = draw_cards([card for card in deck if card not in your_hand], 5)
-
+# Draw a random 2-card hand
+your_hand = draw_cards(create_deck(), 2)
 print("Your hand:", your_hand)
-print("Community cards:", community)
 
-cards = your_hand + community
-score = evaluate_hand(cards)
-print("Hand score:", score)
+# Run MCTS to get win probability
+winrate = mcts_win_probability(your_hand)
+print(f"Estimated win rate: {winrate * 100:.2f}%")
